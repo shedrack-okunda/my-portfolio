@@ -3,11 +3,21 @@ import type React from "react";
 import { PASSIONS } from "../../config/passions";
 import { motion } from "framer-motion";
 
+const CURRENTLY_LEARNING = [
+	"React Native",
+	"Next.js",
+	"System Design",
+	"PostgreSQL",
+	"Docker",
+	"Nest.js",
+	"DevOps",
+];
+
 const About: React.FC = () => {
 	return (
 		<motion.section
 			id="about"
-			className="py-20 bg-slate-900/50"
+			className="py-20 bg-surface-alt transition-colors duration-200"
 			initial={{ opacity: 0 }}
 			whileInView={{ opacity: 1 }}
 			viewport={{ once: true, amount: 0.2 }}
@@ -21,7 +31,7 @@ const About: React.FC = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
 						transition={{ duration: 0.6 }}
-						className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent "
+						className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent"
 					>
 						About Me
 					</motion.h2>
@@ -31,7 +41,7 @@ const About: React.FC = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
 						transition={{ delay: 0.2, duration: 0.6 }}
-						className="text-xl text-slate-300 max-w-3xl mx-auto"
+						className="text-xl text-ink-muted max-w-3xl mx-auto"
 					>
 						Full-stack developer focused on building modern, responsive, and
 						user-centered applications with clean design and scalable
@@ -46,15 +56,16 @@ const About: React.FC = () => {
 						whileInView={{ opacity: 1, scale: 1 }}
 						viewport={{ once: true }}
 						transition={{ duration: 0.6 }}
-						className="w-full h-96 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl flex items-center justify-center"
+						className="w-full h-96 bg-card border border-edge rounded-2xl flex items-center justify-center shadow-sm relative overflow-hidden"
 					>
-						<div className="text-center">
+						<div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand/10 to-accent/10" />
+						<div className="text-center relative z-10 px-6">
 							<Code
-								className="w-24 h-24 mx-auto mb-4 text-blue-400"
+								className="w-24 h-24 mx-auto mb-4 text-brand"
 								aria-hidden="true"
 							/>
-							<p className="text-slate-300">
-								Building scalable web & mobile experiences{" "}
+							<p className="text-ink-muted font-medium">
+								Building scalable web & mobile experiences
 							</p>
 						</div>
 					</motion.div>
@@ -74,7 +85,7 @@ const About: React.FC = () => {
 								whileInView={{ opacity: 1, y: 0 }}
 								viewport={{ once: true }}
 								transition={{ delay: 0.2 * idx, duration: 0.6 }}
-								className={`text-lg text-slate-300 leading-relaxed ${
+								className={`text-lg text-ink-muted leading-relaxed ${
 									idx === 2 ? "italic" : ""
 								}`}
 							>
@@ -83,23 +94,15 @@ const About: React.FC = () => {
 						))}
 
 						<div className="mt-8">
-							<h3 className="text-lg font-semibold mb-4 text-white">
+							<h3 className="text-lg font-semibold mb-4 text-ink">
 								Currently Learning
 							</h3>
 
 							<div className="flex flex-wrap gap-3">
-								{[
-									"React Native",
-									"Next.js",
-									"System Design",
-									"PostgreSQL",
-									"Docker",
-									"Nest.js",
-									"DevOps",
-								].map((item) => (
+								{CURRENTLY_LEARNING.map((item) => (
 									<span
 										key={item}
-										className="px-4 py-2 bg-slate-800 border border-slate-700 rounded-full text-sm text-slate-300"
+										className="px-4 py-2 bg-badge border border-badge-edge rounded-full text-sm font-medium text-badge-ink"
 									>
 										{item}
 									</span>
@@ -108,7 +111,7 @@ const About: React.FC = () => {
 						</div>
 
 						{/* Passions */}
-						<div className="grid grid-cols-2 gap-4 mt-8">
+						<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
 							{PASSIONS.map(({ id, icon: Icon, title, description }, idx) => (
 								<motion.div
 									key={id}
@@ -120,23 +123,23 @@ const About: React.FC = () => {
 										duration: 0.5,
 									}}
 									whileHover={{
-										scale: 1.05,
+										scale: 1.03,
 										transition: {
 											type: "spring",
 											stiffness: 200,
 										},
 									}}
-									className="flex items-center space-x-3 p-3 bg-slate-800/50 rounded-lg cursor-default"
+									className="flex items-center space-x-3 p-3.5 bg-card border border-edge rounded-xl shadow-2xs cursor-default"
 									role="group"
 									tabIndex={0}
 									aria-label={title}
 								>
-									<div className="text-blue-400">
+									<div className="text-brand shrink-0">
 										<Icon className="w-6 h-6" aria-hidden="true" />
 									</div>
 									<div>
-										<h4 className="font-semibold text-sm">{title}</h4>
-										<p className="text-xs text-slate-400">{description}</p>
+										<h4 className="font-semibold text-sm text-ink">{title}</h4>
+										<p className="text-xs text-ink-muted">{description}</p>
 									</div>
 								</motion.div>
 							))}

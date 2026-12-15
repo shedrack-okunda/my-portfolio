@@ -1,1 +1,80 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 2. LIGHT MODE — Crisp Engineering Slate & Indigo */
+:root {
+	--bg-surface: #f8fafc; /* Crisp Slate-50 canvas */
+	--bg-surface-alt: #f1f5f9; /* Slate-100 for subtle bands & hero accents */
+	--bg-card: #ffffff; /* Pure white for cards & surfaces */
+
+	--text-primary: #0f172a; /* Slate-900 high-contrast ink */
+	--text-muted: #475569; /* Slate-600 secondary copy */
+
+	--brand-primary: #4f46e5; /* Indigo-600 primary actions */
+	--brand-hover: #4338ca; /* Indigo-700 hover state */
+	--brand-accent: #0ea5e9; /* Sky-500 secondary engineering accent */
+	--brand-on-primary: #ffffff; /* Crisp white text on primary buttons */
+
+	--badge-bg: #eef2ff; /* Indigo-50 pill fill */
+	--badge-text: #3730a3; /* Indigo-800 pill text */
+	--badge-border: #c7d2fe; /* Indigo-200 pill border */
+
+	--border-subtle: #e2e8f0; /* Slate-200 structural hairline border */
+}
+
+/* 3. DARK MODE — Deep Carbon Slate & Electric Indigo/Sky */
+.dark {
+	--bg-surface: #090d16; /* Deep near-black slate canvas */
+	--bg-surface-alt: #0f172a; /* Slate-900 elevated background layer */
+	--bg-card: #111827; /* Gray-900 card surface */
+
+	--text-primary: #f8fafc; /* Slate-50 primary text */
+	--text-muted: #94a3b8; /* Slate-400 muted text */
+
+	--brand-primary: #6366f1; /* Indigo-500 primary CTA on dark */
+	--brand-hover: #818cf8; /* Indigo-400 hover highlight */
+	--brand-accent: #38bdf8; /* Sky-400 highlight & gradient accent */
+	--brand-on-primary: #090d16; /* Deep dark text for crisp contrast on bright buttons */
+
+	--badge-bg: #1e1b4b; /* Deep indigo tint for tech stack pills */
+	--badge-text: #a5b4fc; /* Indigo-300 pill text */
+	--badge-border: #312e81; /* Indigo-900 border */
+
+	--border-subtle: #1e293b; /* Slate-800 subtle border */
+}
+
+/* 4. Map to Tailwind v4 Utilities */
+@theme inline {
+	--color-surface: var(--bg-surface);
+	--color-surface-alt: var(--bg-surface-alt);
+	--color-card: var(--bg-card);
+
+	--color-ink: var(--text-primary);
+	--color-ink-muted: var(--text-muted);
+
+	--color-brand: var(--brand-primary);
+	--color-brand-hover: var(--brand-hover);
+	--color-accent: var(--brand-accent);
+	--color-on-brand: var(--brand-on-primary);
+
+	--color-badge: var(--badge-bg);
+	--color-badge-ink: var(--badge-text);
+	--color-badge-edge: var(--badge-border);
+
+	--color-edge: var(--border-subtle);
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		background-color: var(--bg-surface);
+		color: var(--text-primary);
+		transition:
+			background-color 0.25s ease,
+			color 0.25s ease;
+	}
+}

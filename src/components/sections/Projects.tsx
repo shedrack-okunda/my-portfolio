@@ -3,7 +3,6 @@ import React from "react";
 import { PROJECTS } from "../../config/projects";
 import { motion, type Variants } from "framer-motion";
 
-// Container animation: stagger children
 const containerVariants: Variants = {
 	hidden: {},
 	visible: {
@@ -13,7 +12,6 @@ const containerVariants: Variants = {
 	},
 };
 
-// Card animation: fade + slight slide up
 const cardVariants: Variants = {
 	hidden: { opacity: 0, y: 40 },
 	visible: {
@@ -25,7 +23,10 @@ const cardVariants: Variants = {
 
 const Projects: React.FC = () => {
 	return (
-		<section id="projects" className="py-20 bg-slate-900/50">
+		<section
+			id="projects"
+			className="py-20 bg-surface-alt transition-colors duration-200"
+		>
 			<div className="container mx-auto px-6">
 				{/* Section Header */}
 				<motion.div
@@ -41,7 +42,7 @@ const Projects: React.FC = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
 						transition={{ duration: 0.6 }}
-						className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent "
+						className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent"
 					>
 						Featured Projects
 					</motion.h2>
@@ -50,7 +51,7 @@ const Projects: React.FC = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
 						transition={{ delay: 0.2, duration: 0.6 }}
-						className="text-xl text-slate-300 max-w-3xl mx-auto"
+						className="text-xl text-ink-muted max-w-3xl mx-auto"
 					>
 						A showcase of my recent work, demonstrating expertise in full-stack
 						development and modern web technologies.
@@ -81,11 +82,11 @@ const Projects: React.FC = () => {
 							<motion.div
 								key={id}
 								variants={cardVariants}
-								className="group focus-within:ring-2 focus-within:ring-blue-500 rounded-2xl"
+								className="group focus-within:ring-2 focus-within:ring-brand rounded-2xl"
 							>
-								<div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-slate-700 hover:border-blue-500/50 transition-all duration-300 hover:shadow-lg focus-within:border-blue-500/50">
+								<div className="h-full flex flex-col bg-card rounded-2xl overflow-hidden border border-edge hover:border-brand/50 transition-all duration-300 shadow-2xs hover:shadow-lg">
 									{/* Project Image */}
-									<div className="relative h-48 overflow-hidden">
+									<div className="relative h-48 overflow-hidden bg-surface-alt">
 										<motion.img
 											src={imageUrl}
 											alt={title}
@@ -97,29 +98,29 @@ const Projects: React.FC = () => {
 											}}
 											loading="lazy"
 										/>
-										<div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent" />
+										<div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
 										<div className="absolute top-4 right-4">
-											<span className="px-3 py-1 bg-blue-500/80 backdrop-blur-sm rounded-full text-xs font-medium">
+											<span className="px-3 py-1 bg-brand text-white rounded-full text-xs font-medium shadow-sm">
 												{category}
 											</span>
 										</div>
 									</div>
 
 									{/* Content */}
-									<div className="p-6">
-										<h3 className="text-xl font-bold mb-3 group-hover:text-blue-400 transition-colors duration-200">
+									<div className="p-6 flex-1 flex flex-col">
+										<h3 className="text-xl font-bold mb-3 text-ink group-hover:text-brand transition-colors duration-200">
 											{title}
 										</h3>
-										<p className="text-slate-300 mb-4 leading-relaxed">
+										<p className="text-ink-muted mb-4 leading-relaxed">
 											{description}
 										</p>
 
 										{features && (
 											<div className="mt-4 space-y-1">
-												<p className="text-sm text-blue-400 font-semibold">
+												<p className="text-sm text-brand font-semibold">
 													Key Features:
 												</p>
-												<ul className="text-sm text-slate-300 list-disc list-inside space-y-1">
+												<ul className="text-sm text-ink-muted list-disc list-inside space-y-1">
 													{features.map((feature, i) => (
 														<li key={i}>{feature}</li>
 													))}
@@ -129,21 +130,21 @@ const Projects: React.FC = () => {
 
 										{challenges && (
 											<div className="mt-4">
-												<p className="text-sm text-purple-400 font-semibold">
+												<p className="text-sm text-accent font-semibold">
 													Challenges Solved:
 												</p>
-												<p className="text-sm text-slate-300 mt-1">
+												<p className="text-sm text-ink-muted mt-1">
 													{challenges}
 												</p>
 											</div>
 										)}
 
 										{/* Tech Stack */}
-										<div className="flex flex-wrap gap-2 mt-4 mb-6">
+										<div className="flex flex-wrap gap-2 mt-5 mb-6">
 											{technologies.map((tech, index) => (
 												<span
 													key={index}
-													className="px-2 py-1 bg-slate-700 rounded text-xs"
+													className="px-2.5 py-1 bg-badge border border-badge-edge text-badge-ink rounded-md text-xs font-medium"
 												>
 													{tech}
 												</span>
@@ -151,14 +152,14 @@ const Projects: React.FC = () => {
 										</div>
 
 										{/* Links */}
-										<div className="flex space-x-4">
+										<div className="flex space-x-5 mt-auto pt-4 border-t border-edge">
 											{githubUrl && (
 												<a
 													href={githubUrl}
 													target="_blank"
 													rel="noopener noreferrer"
 													aria-label={`View source code for ${title}`}
-													className="flex items-center space-x-2 text-slate-400 hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+													className="flex items-center space-x-2 text-sm font-medium text-ink-muted hover:text-brand transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand rounded"
 												>
 													<Github className="w-4 h-4" />
 													<span>Code</span>
@@ -170,7 +171,7 @@ const Projects: React.FC = () => {
 													target="_blank"
 													rel="noopener noreferrer"
 													aria-label={`View live demo of ${title}`}
-													className="flex items-center space-x-2 text-slate-400 hover:text-white transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 rounded"
+													className="flex items-center space-x-2 text-sm font-medium text-ink-muted hover:text-brand transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-brand rounded"
 												>
 													<ExternalLink className="w-4 h-4" />
 													<span>Live Demo</span>

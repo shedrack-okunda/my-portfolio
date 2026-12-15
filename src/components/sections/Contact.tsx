@@ -20,7 +20,10 @@ const itemVariants: Variants = {
 
 const Contact: React.FC = () => {
 	return (
-		<section id="contact" className="py-20">
+		<section
+			id="contact"
+			className="py-20 bg-surface transition-colors duration-200"
+		>
 			<div className="container mx-auto px-6">
 				{/* Section Header */}
 				<motion.div
@@ -36,7 +39,7 @@ const Contact: React.FC = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
 						transition={{ duration: 0.6 }}
-						className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent "
+						className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-brand to-accent bg-clip-text text-transparent"
 					>
 						Let's Connect
 					</motion.h2>
@@ -45,9 +48,10 @@ const Contact: React.FC = () => {
 						initial={{ opacity: 0 }}
 						whileInView={{ opacity: 1 }}
 						viewport={{ once: true }}
-						className="mt-5 mb-5 text-center"
+						className="my-5 text-center"
 					>
-						<span className="px-4 py-2 bg-green-500/10 text-green-400 border border-green-500/30 rounded-full text-sm">
+						<span className="inline-flex items-center gap-2 px-4 py-1.5 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 rounded-full text-sm font-medium">
+							<span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
 							Available for Developer Opportunities
 						</span>
 					</motion.div>
@@ -57,7 +61,7 @@ const Contact: React.FC = () => {
 						whileInView={{ opacity: 1, y: 0 }}
 						viewport={{ once: true }}
 						transition={{ delay: 0.2, duration: 0.6 }}
-						className="text-xl text-slate-300 max-w-3xl mx-auto"
+						className="text-xl text-ink-muted max-w-3xl mx-auto"
 					>
 						Ready to bring your ideas to life? Let’s discuss how we can work
 						together.
@@ -71,7 +75,7 @@ const Contact: React.FC = () => {
 						initial="hidden"
 						whileInView="visible"
 						viewport={{ once: true, amount: 0.2 }}
-						className="flex flex-col lg:flex-row lg:flex-wrap lg:gap-8 gap-6"
+						className="grid sm:grid-cols-2 gap-6"
 					>
 						{PERSONAL_INFO.map(({ icon: Icon, title, detail, link }, i) => (
 							<motion.a
@@ -80,16 +84,16 @@ const Contact: React.FC = () => {
 								target="_blank"
 								rel="noopener noreferrer"
 								variants={itemVariants}
-								className="flex items-center space-x-4 group hover:bg-slate-800/30 p-3 rounded-lg transition"
+								className="flex items-center space-x-4 group bg-card border border-edge hover:border-brand/50 p-4 rounded-xl shadow-2xs transition-all"
 							>
-								<div className="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:bg-blue-500/30">
-									<Icon className="w-6 h-6 text-blue-400" />
+								<div className="w-12 h-12 bg-badge border border-badge-edge rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110">
+									<Icon className="w-6 h-6 text-brand" />
 								</div>
 								<div>
-									<h3 className="font-semibold group-hover:text-blue-400 transition-colors duration-200">
+									<h3 className="font-semibold text-ink group-hover:text-brand transition-colors duration-200">
 										{title}
 									</h3>
-									<p className="text-slate-400">{detail}</p>
+									<p className="text-sm text-ink-muted">{detail}</p>
 								</div>
 							</motion.a>
 						))}

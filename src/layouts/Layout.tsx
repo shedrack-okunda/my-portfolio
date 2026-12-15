@@ -4,12 +4,12 @@ import Footer from "../components/common/Footer";
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 	return (
-		<div className="min-h-screen flex flex-col">
+		<div className="min-h-screen flex flex-col bg-surface text-ink pb-16 md:pb-0">
 			<Navbar />
 
-			<div className="flex flex-1">
+			<div className="flex flex-1 pt-14">
 				<main
-					className="flex-1 bg-slate-950 text-white"
+					className="flex-1 bg-surface text-ink"
 					role="main"
 					id="main-content"
 				>
